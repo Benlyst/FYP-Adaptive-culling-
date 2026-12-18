@@ -1,0 +1,21 @@
+* text=auto
+
+# Unity YAML assets: merge as text with Unity's YAML conventions
+*.unity    text eol=lf linguist-generated
+*.prefab   text eol=lf
+*.asset    text eol=lf
+*.mat      text eol=lf
+*.meta     text eol=lf
+*.controller text eol=lf
+*.anim     text eol=lf
+
+*.cs   text eol=lf diff=csharp
+*.py   text eol=lf
+*.sh   text eol=lf
+*.md   text eol=lf
+
+# Binaries
+*.png binary
+*.jpg binary
+*.fbx binary
+*.psd binary

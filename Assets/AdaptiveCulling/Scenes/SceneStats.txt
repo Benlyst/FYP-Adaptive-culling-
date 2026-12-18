@@ -1,0 +1,7 @@
+Generated 2026-12-04 18:44 with mesh detail: High
+Scene       Objects   Triangles (whole scene)   Portal cells   Waypoints
+Dense          7058                  34,449,616              0          14
+Open          10695                  62,788,800              0          14
+Dynamic        2920                  15,980,800              0           5
+Indoor         3338                  16,878,400             16          19
+Mixed          5934                  32,047,744              9          38

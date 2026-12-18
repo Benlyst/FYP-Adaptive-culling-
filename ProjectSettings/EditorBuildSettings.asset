@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/AdaptiveCulling/Scenes/Bootstrap.unity
+    guid: 1e4ab9758503e4348a88abe22e46ecd7
+  - enabled: 1
+    path: Assets/AdaptiveCulling/Scenes/Dense.unity
+    guid: a3273c9d5d8c34c11af39f4b93440948
+  - enabled: 1
+    path: Assets/AdaptiveCulling/Scenes/Open.unity
+    guid: 3c89ceb392ef14891b83f7726cb50adf
+  - enabled: 1
+    path: Assets/AdaptiveCulling/Scenes/Dynamic.unity
+    guid: 42b79b6d2334045938d5f46936f8348d
+  - enabled: 1
+    path: Assets/AdaptiveCulling/Scenes/Indoor.unity
+    guid: 6f458b4aa1abf41469827194805bc054
+  - enabled: 1
+    path: Assets/AdaptiveCulling/Scenes/Mixed.unity
+    guid: cfbeaddcb521d45b19117a1fb4026083
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_UseUCBPForAssetBundles: 0

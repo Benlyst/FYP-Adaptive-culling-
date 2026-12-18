@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Project Path="AdaptiveCulling.Runtime.csproj" />
+  <Project Path="AdaptiveCulling.Editor.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="AdaptiveCulling.Tests.EditMode.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+</Solution>
