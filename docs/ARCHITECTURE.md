@@ -2,13 +2,13 @@
 
 This document maps the implementation to the design in Thesis Chapter 3.
 
-## Control loop (Figure 3.1)
+## Control loop (Figure 3.2)
 
 ```
             every N frames (temporal coherence, 3.5.4)
 ┌──────────────┐   SceneMetrics   ┌────────────────┐  raw decision  ┌──────────────────────────┐
 │ SceneMonitor │ ───────────────▶ │ DecisionEngine │ ─────────────▶ │ HysteresisCullingSelector│
-└──────────────┘                  │  (Table 3.6)   │                │ (switch after K checks)  │
+└──────────────┘                  │  (Table 3.5)   │                │ (switch after K checks)  │
        ▲                          └────────────────┘                └────────────┬─────────────┘
        │                                                                         │ filtered set
        │                                                                         ▼
@@ -29,7 +29,7 @@ This document maps the implementation to the design in Thesis Chapter 3.
 | 4 | Occlusion level | Rays are cast to a deterministic stride sample of the in-frustum objects. The ratio is the fraction blocked by an occluder before reaching the object's bounding sphere. |
 | 5 | CPU vs GPU frame time | Window average from `FrameTimingManager`, classified as CPU-bound, GPU-bound or balanced using a ratio threshold. |
 
-## Decision rules (Table 3.6) — `DecisionEngine`
+## Decision rules (Table 3.5) — `DecisionEngine`
 
 - **Frustum** is always on.
 - **Portal** is on when the camera is indoors.

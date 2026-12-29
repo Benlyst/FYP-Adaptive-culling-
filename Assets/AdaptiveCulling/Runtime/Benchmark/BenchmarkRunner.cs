@@ -13,7 +13,7 @@ using UnityEngine.SceneManagement;
 namespace AdaptiveCulling.Benchmark
 {
     /// <summary>
-    /// Runs one benchmark following the procedure in Thesis Section 3.7.4:
+    /// Runs one benchmark following the procedure in Thesis Section 3.7.3:
     /// apply the configuration → warm up without recording (camera held at the path start) →
     /// play the camera path for a fixed duration while logging every frame → save → optionally quit.
     /// </summary>

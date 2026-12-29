@@ -37,6 +37,12 @@ namespace AdaptiveCulling.Culling
             renderer.forceRenderingOff = updated != HideReason.None;
         }
 
+        /// <summary>Returns why <paramref name="renderer"/> is currently hidden (None when it is shown).</summary>
+        public static HideReason GetReason(Renderer renderer)
+        {
+            return s_Hidden.TryGetValue(renderer, out HideReason reason) ? reason : HideReason.None;
+        }
+
         /// <summary>Clears all hide requests (called when a scene is loaded).</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void Clear()

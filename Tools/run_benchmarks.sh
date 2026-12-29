@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
-# Unattended benchmark driver (Thesis Section 3.7.4).
+# Unattended benchmark driver (Thesis Section 3.7.3).
 #
 # Runs every scene with every configuration that applies to it, closing and
 # relaunching the player for each run. The configuration order is rotated on

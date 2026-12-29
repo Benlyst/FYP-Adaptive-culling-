@@ -4,7 +4,7 @@ using System.Text;
 namespace AdaptiveCulling
 {
     /// <summary>
-    /// The culling techniques managed by the adaptive system (Thesis Table 3.6).
+    /// The culling techniques managed by the adaptive system (Thesis Table 3.5).
     /// Values are bit flags because compatible methods can be active together,
     /// for example <see cref="Portal"/> combined with <see cref="GpuOcclusion"/>.
     /// </summary>

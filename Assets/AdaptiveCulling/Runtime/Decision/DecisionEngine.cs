@@ -35,7 +35,7 @@ namespace AdaptiveCulling.Decision
     }
 
     /// <summary>
-    /// Implementation of the decision rules in Thesis Table 3.6.
+    /// Implementation of the decision rules in Thesis Table 3.5.
     /// The only state kept between evaluations is whether occlusion currently counts as high,
     /// which gives the occlusion threshold a hysteresis band (see <see cref="DecisionThresholds.occlusionBand"/>).
     /// <list type="bullet">

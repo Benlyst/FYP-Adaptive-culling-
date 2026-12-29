@@ -28,9 +28,9 @@ namespace AdaptiveCulling.Controller
     }
 
     /// <summary>
-    /// Orchestrates the adaptive hybrid culling system (Thesis Figure 3.1):
+    /// Orchestrates the adaptive hybrid culling system (Thesis Figure 3.2):
     /// every <c>N</c> frames the <see cref="SceneMonitor"/> samples the scene, the
-    /// <see cref="DecisionEngine"/> applies the rules of Table 3.6, the
+    /// <see cref="DecisionEngine"/> applies the rules of Table 3.5, the
     /// <see cref="HysteresisCullingSelector"/> suppresses short-lived changes, and the
     /// <see cref="CullingMethodController"/> applies the result.
     /// In a fixed configuration (C1–C5, C7–C9) the decision loop is bypassed.

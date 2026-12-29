@@ -13,7 +13,7 @@ namespace AdaptiveCulling.Benchmark
     public sealed class BenchmarkBootstrap : MonoBehaviour
     {
         private readonly List<string> _scenes = new List<string>();
-        private Vector2 _scroll;
+        private GUIStyle _title, _text, _button;
 
         private void Start()
         {
@@ -39,19 +39,45 @@ namespace AdaptiveCulling.Benchmark
 
         private void OnGUI()
         {
-            const float width = 360f;
-            GUILayout.BeginArea(new Rect((Screen.width - width) * 0.5f, 60f, width, Screen.height - 120f), GUI.skin.box);
-            GUILayout.Label("Adaptive Hybrid Culling — Test Scenes");
-            GUILayout.Space(8f);
-            _scroll = GUILayout.BeginScrollView(_scroll);
+            EnsureStyles();
+            float scale = Screen.height / 1080f;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+
+            const float width = 760f;
+            float height = 250f + _scenes.Count * 92f;
+            GUILayout.BeginArea(new Rect((Screen.width / scale - width) * 0.5f, (1080f - height) * 0.5f, width, height));
+            GUILayout.Label("Adaptive Hybrid Culling System", _title);
+            GUILayout.Label("Choose a test scene", _text);
+            GUILayout.Space(16f);
             foreach (string scene in _scenes)
             {
-                if (GUILayout.Button(scene, GUILayout.Height(36f))) SceneManager.LoadScene(scene);
+                if (GUILayout.Button($"{scene}   {Describe(scene)}", _button, GUILayout.Height(80f))) SceneManager.LoadScene(scene);
+                GUILayout.Space(8f);
             }
-            GUILayout.EndScrollView();
             GUILayout.Space(8f);
-            if (GUILayout.Button("Quit", GUILayout.Height(28f))) Application.Quit();
+            if (GUILayout.Button("Quit", _button, GUILayout.Height(50f))) Application.Quit();
             GUILayout.EndArea();
+        }
+
+        private static string Describe(string scene)
+        {
+            switch (scene)
+            {
+                case "Dense": return "city, high occlusion";
+                case "Open": return "grassland, low occlusion";
+                case "Dynamic": return "highway, many moving cars";
+                case "Indoor": return "rooms connected by doors";
+                case "Mixed": return "all conditions along one path";
+                default: return "";
+            }
+        }
+
+        private void EnsureStyles()
+        {
+            if (_title != null) return;
+            _title = new GUIStyle(GUI.skin.label) { fontSize = 44, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
+            _text = new GUIStyle(GUI.skin.label) { fontSize = 24, alignment = TextAnchor.MiddleCenter };
+            _button = new GUIStyle(GUI.skin.button) { fontSize = 26 };
         }
     }
 }

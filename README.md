@@ -17,15 +17,15 @@ This is a prototype of an adaptive culling system for Unity 6.3 LTS (URP). It mo
 Assets/AdaptiveCulling/
   Runtime/                      AdaptiveCulling.Runtime assembly
     Core/                       CullingMethod flags, configurations C1–C9, SceneMetrics
-    Decision/                   DecisionEngine (Table 3.6), hysteresis, settings asset
+    Decision/                   DecisionEngine (Table 3.5), hysteresis, settings asset
     Monitoring/                 SceneMonitor (5 inputs, 3.5.2), FrameTimingSampler, DynamicObject
     Culling/                    CullingMethodController (applies methods via public Unity APIs)
     Culling/Portals/            PortalCell, Portal, PortalCullingSystem
-    Controller/                 AdaptiveCullingController (orchestrator, Figure 3.1)
+    Controller/                 AdaptiveCullingController (orchestrator, Figure 3.2)
     Benchmark/                  BenchmarkRunner, BenchmarkLogger, statistics, CLI arguments
     CameraPath/                 Arc-length camera path (controlled variable, 3.6.2)
     SceneTools/                 LinearMover (deterministic traffic)
-    UI/                         DiagnosticsHud (demo overlay)
+    UI/                         DemoOverlay (presentation view), DiagnosticsHud (details)
   Editor/                       AdaptiveCulling.Editor assembly
     ProjectSetupValidator.cs    Tools ▸ Adaptive Culling ▸ Validate Project Setup
     SceneGeneration/            Seeded generator for the five test scenes
@@ -47,16 +47,33 @@ docs/
 3. **Generate the scenes** with *Tools ▸ Adaptive Culling ▸ Generate Benchmark Scenes ▸ High Detail*. Primitive and Medium detail are also available; the triangle counts are written to `Assets/AdaptiveCulling/Scenes/SceneStats.txt`. This creates the Bootstrap, Dense, Open, Dynamic, Indoor and Mixed scenes and registers them in Build Settings.
 4. **Bake occlusion** with *Tools ▸ Adaptive Culling ▸ Bake Occlusion For Benchmark Scenes*.
 5. **Press Play** in any scene. The HUD shows the scene inputs and the active methods.
-   - **1–9** switch between configurations C1–C9.
-   - **B** starts a benchmark run.
-   - **F1** toggles the HUD.
+   The keys are listed under *Live demo*.
 6. **Run the tests** in *Window ▸ General ▸ Test Runner ▸ EditMode*.
+
+## Live demo
+
+Build with *Tools ▸ Adaptive Culling ▸ Build macOS Demo App*, then open `Builds/Demo/Adaptive Culling Demo.app` and choose a scene. The same view also appears when pressing Play in a test scene.
+
+| Key | Action |
+|---|---|
+| 1–9 | Switch configuration (C5 and C9 only in Indoor and Mixed) |
+| Space | Pause or resume the camera |
+| ← → | Move along the path in 5% steps |
+| V | Compare every configuration at the current view |
+| M | Show or hide the culling map |
+| R | Restart the path |
+| F | Full screen |
+| H | Hide the overlay |
+| F1 | Detailed HUD (B and C start benchmark runs while it is open) |
+| Esc | Back to the scene menu |
+
+The overlay never runs during command-line benchmarks. Its live numbers are for illustration only.
 
 ## Running the benchmark
 
 ```bash
 # In Unity: Tools ▸ Adaptive Culling ▸ Build macOS Benchmark Player (Release)
-caffeinate -di Tools/run_benchmarks.sh           # 309 runs, then automatic export
+caffeinate -di Tools/run_benchmarks.sh -r 5   # 195 runs, then automatic export
 ```
 
 The first run needs internet access if Python packages are missing. The driver installs them into the project’s .venv before running Unity. Each session keeps its raw CSVs, JSON summaries and logs in a fresh Results folder. Open `analysis/Benchmark Results - Adaptive Culling.xlsx` there for the report, including charts. The separate `-v` experiment automatically compares screenshots.

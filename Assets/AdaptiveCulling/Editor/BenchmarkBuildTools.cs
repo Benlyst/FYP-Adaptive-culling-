@@ -16,6 +16,10 @@ namespace AdaptiveCulling.EditorTools
         private const string BuildFolder = "Builds/macOS";
         private const string ProductFileName = "AdaptiveCulling.app";
 
+        // The demo is built separately so that the player used for the reported results is never overwritten.
+        private const string DemoBuildFolder = "Builds/Demo";
+        private const string DemoFileName = "Adaptive Culling Demo.app";
+
         // Umbra bake parameters, kept constant across scenes and reported in the thesis.
         private const float SmallestOccluder = 5f;
         private const float SmallestHole = 0.25f;
@@ -80,12 +84,15 @@ namespace AdaptiveCulling.EditorTools
         }
 
         [MenuItem("Tools/Adaptive Culling/Build macOS Benchmark Player (Release)", priority = 60)]
-        private static void BuildRelease() => Build(BuildOptions.None);
+        private static void BuildRelease() => Build(BuildOptions.None, BuildFolder, ProductFileName, false);
 
         [MenuItem("Tools/Adaptive Culling/Build macOS Benchmark Player (Development)", priority = 61)]
-        private static void BuildDevelopment() => Build(BuildOptions.Development);
+        private static void BuildDevelopment() => Build(BuildOptions.Development, BuildFolder, ProductFileName, false);
 
-        private static void Build(BuildOptions options)
+        [MenuItem("Tools/Adaptive Culling/Build macOS Demo App", priority = 62)]
+        private static void BuildDemo() => Build(BuildOptions.None, DemoBuildFolder, DemoFileName, true);
+
+        private static void Build(BuildOptions options, string folder, string fileName, bool resizable)
         {
             string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             if (scenes.Length == 0)
@@ -98,15 +105,15 @@ namespace AdaptiveCulling.EditorTools
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
             PlayerSettings.defaultScreenWidth = 1920;
             PlayerSettings.defaultScreenHeight = 1080;
-            PlayerSettings.resizableWindow = false;
+            PlayerSettings.resizableWindow = resizable;
             PlayerSettings.runInBackground = true;
             PlayerSettings.enableFrameTimingStats = true;
 
-            Directory.CreateDirectory(BuildFolder);
+            Directory.CreateDirectory(folder);
             var buildOptions = new BuildPlayerOptions
             {
                 scenes = scenes,
-                locationPathName = Path.Combine(BuildFolder, ProductFileName),
+                locationPathName = Path.Combine(folder, fileName),
                 target = BuildTarget.StandaloneOSX,
                 options = options,
             };

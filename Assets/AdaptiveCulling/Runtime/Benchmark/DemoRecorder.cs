@@ -26,7 +26,8 @@ namespace AdaptiveCulling.Benchmark
     /// <remarks>
     /// Attached automatically to every scene that contains an <see cref="AdaptiveCullingController"/>.
     /// It stays off during command-line benchmark runs and while a benchmark is recording, because
-    /// screenshots would distort the measurements.
+    /// screenshots would distort the measurements. In a player it only runs with <c>-recordDemo</c>, because
+    /// screenshots cause visible stutter in a live demonstration.
     /// </remarks>
     [DisallowMultipleComponent]
     public sealed class DemoRecorder : MonoBehaviour
@@ -68,6 +69,7 @@ namespace AdaptiveCulling.Benchmark
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (BenchmarkArguments.Parse(Environment.GetCommandLineArgs()).IsBenchmarkLaunch) return;
+            if (!Application.isEditor && Array.IndexOf(Environment.GetCommandLineArgs(), "-recordDemo") < 0) return;
 
             var controller = FindFirstObjectByType<AdaptiveCullingController>();
             if (controller == null || controller.GetComponent<DemoRecorder>() != null) return;

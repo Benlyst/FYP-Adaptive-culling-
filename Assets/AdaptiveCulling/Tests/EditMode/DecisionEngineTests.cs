@@ -3,7 +3,7 @@ using NUnit.Framework;
 
 namespace AdaptiveCulling.Tests
 {
-    /// <summary>Verifies that the decision engine implements every rule of Thesis Table 3.2.</summary>
+    /// <summary>Verifies that the decision engine implements every rule of Thesis Table 3.5.</summary>
     public sealed class DecisionEngineTests
     {
         private DecisionEngine _engine;

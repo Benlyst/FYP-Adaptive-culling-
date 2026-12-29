@@ -20,7 +20,7 @@ namespace AdaptiveCulling.Decision
                  "hysteresis to switch off. Avoids drawing a crowded view unculled while waiting.")]
         public bool enableDistanceImmediately = true;
 
-        [Header("Decision thresholds (Table 3.6)")]
+        [Header("Decision thresholds (Table 3.5)")]
         [Tooltip("Objects in the frustum at or above which the view counts as 'many objects'.")]
         [Min(0)] public int manyObjectsInView = 250;
 

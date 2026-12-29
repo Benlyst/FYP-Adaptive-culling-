@@ -10,7 +10,7 @@ using UnityEngine.InputSystem;
 namespace AdaptiveCulling.UI
 {
     /// <summary>
-    /// On-screen diagnostics for demonstrations: frame timings, draw calls, the active culling
+    /// Detailed on-screen diagnostics (<see cref="DemoOverlay"/> is the presentation view): frame timings, draw calls, the active culling
     /// methods, the monitored scene inputs and the benchmark state.
     /// <para>Keys: <b>F1</b> toggle HUD · <b>1–9</b> select configuration C1–C9 · <b>B</b> start a benchmark run · <b>C</b> compare all configurations ·
     /// <b>Esc</b> return to the scene picker.</para>
@@ -29,6 +29,16 @@ namespace AdaptiveCulling.UI
         private GUIStyle _style;
         private GUIStyle _header;
         private string _lastSwitch = "—";
+
+        /// <summary>Whether the detailed HUD is drawn. The benchmark keys (B, C) only work while it is.</summary>
+        public bool Visible
+        {
+            get => visible;
+            set => visible = value;
+        }
+
+        /// <summary>Ignores the configuration keys, for example while configurations are being compared.</summary>
+        public bool InputLocked { get; set; }
 
         internal void Configure(AdaptiveCullingController adaptiveController, BenchmarkRunner benchmarkRunner, PortalCullingSystem portals)
         {
@@ -67,15 +77,22 @@ namespace AdaptiveCulling.UI
         private void HandleInput()
         {
             if (WasPressed(KeyId.F1)) visible = !visible;
+            if (InputLocked) return;
             if (controller != null)
             {
                 for (int i = 0; i < CullingConfigurationExtensions.Count; i++)
                 {
-                    if (WasPressed((KeyId)((int)KeyId.Digit1 + i))) controller.SetConfiguration((CullingConfiguration)i);
+                    if (!WasPressed((KeyId)((int)KeyId.Digit1 + i))) continue;
+                    var configuration = (CullingConfiguration)i;
+                    // C5 and C9 need portal cells; in other scenes they would silently show another configuration.
+                    if (controller.MethodController == null || configuration.IsApplicable(controller.MethodController.Capabilities))
+                    {
+                        controller.SetConfiguration(configuration);
+                    }
                 }
             }
-            if (runner != null && controller != null && WasPressed(KeyId.B)) runner.StartRun(controller.Configuration);
-            if (runner != null && WasPressed(KeyId.C)) runner.StartComparison();
+            if (visible && runner != null && controller != null && WasPressed(KeyId.B)) runner.StartRun(controller.Configuration);
+            if (visible && runner != null && WasPressed(KeyId.C)) runner.StartComparison();
             if (WasPressed(KeyId.Escape) && UnityEngine.SceneManagement.SceneManager.sceneCountInBuildSettings > 1)
             {
                 UnityEngine.SceneManagement.SceneManager.LoadScene(0);

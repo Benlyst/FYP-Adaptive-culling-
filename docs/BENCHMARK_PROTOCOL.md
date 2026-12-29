@@ -1,6 +1,6 @@
 # Benchmark Protocol
 
-This is the operational version of Thesis Section 3.7.4. Follow it exactly for every data-collection session.
+This is the operational version of Thesis Section 3.7.3. Follow it exactly for every data-collection session.
 
 ## 1. Before the session
 
@@ -25,8 +25,8 @@ This is the operational version of Thesis Section 3.7.4. Follow it exactly for e
 ## 3. Run
 
 ```bash
-# Main benchmark: 309 runs, about 7.5 hours (the 10 December session took about 88 s per run)
-Tools/run_benchmarks.sh
+# Main benchmark: 195 runs, about 5 hours
+Tools/run_benchmarks.sh -r 5
 
 # Image check: every configuration against C1 at 10 fixed points per scene
 Tools/run_benchmarks.sh -v    # automatically writes image_comparison.csv and diff images
@@ -45,7 +45,7 @@ Keep each experiment in its own results folder. During a run, leave the player w
 
 | Parameter | Value | Reason |
 |---|---|---|
-| Repetitions | One per configuration in the scene (7 or 9) | Balanced run order, and averages out run-to-run variation (3.7.4) |
+| Repetitions | 5 per configuration | Averages out run-to-run variation (3.7.3) |
 | Warm-up | 10 s | Exclude loading and first-frame spikes |
 | Recording | 60 s | Camera covers the full path once |
 | Cooldown | 15 s | Limit thermal build-up between runs |
@@ -101,7 +101,7 @@ The script writes to `Results/<session>/analysis/`:
 
 - [ ] No JSON summary has `isEditor: true`.
 - [ ] All runs in a comparison share the same `unityVersion`, resolution and `vSyncCount = 0`.
-- [ ] Every scene × configuration has the same `n_runs` within its scene (7 or 9).
+- [ ] Every scene × configuration has the same `n_runs` (5).
 - [ ] `not_applicable.csv` contains only its header, and any display-paced runs are reported.
 - [ ] `session.txt` names the tagged commit the player was built from.
 - [ ] Spot-check one adaptive run per scene against the expected choice (ARCHITECTURE.md, test scenes).
